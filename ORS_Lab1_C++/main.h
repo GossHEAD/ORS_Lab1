@@ -4,8 +4,8 @@
 
 int main() {
     #ifdef _WIN32
-        SetConsoleOutputCP(CP_UTF8);  // ‚˚‚Ó‰ ‚ UTF-8
-        SetConsoleCP(CP_UTF8);        // ‚‚Ó‰ ‚ UTF-8
+        SetConsoleOutputCP(CP_UTF8);
+        SetConsoleCP(CP_UTF8);
     #endif
 
     std::vector<int> layers = { 49, 25, 10, 3 };
@@ -18,8 +18,8 @@ int main() {
     auto trainData = DataGenerator::generateDataset(perClassTrain, 0.0, 0.2, 1);
     auto testData = DataGenerator::generateDataset(perClassTest, 0.0, 0.2, 1);
 
-    std::cout << "Œ·Û˜‡˛˘Ëı Ó·‡ÁˆÓ‚: " << trainData.size()
-        << ", “ÂÒÚÓ‚˚ı Ó·‡ÁˆÓ‚: " << testData.size() << "\n";
+    std::cout << "√é√°√≥√∑√†√æ√π√®√µ √Æ√°√∞√†√ß√∂√Æ√¢: " << trainData.size()
+        << ", √í√•√±√≤√Æ√¢√ª√µ √Æ√°√∞√†√ß√∂√Æ√¢: " << testData.size() << "\n";
 
     int maxEpochs = 200;
     double targetError = 0.01;
@@ -36,17 +36,17 @@ int main() {
         finishedEpochs = epoch;
 
         if (epoch % 10 == 0 || totalError < targetError)
-            std::cout << "›ÔÓı‡ " << epoch << ", Œ¯Ë·Í‡ Ó·Û˜ÂÌËˇ = " << totalError << "\n";
+            std::cout << "√ù√Ø√Æ√µ√† " << epoch << ", √é√∏√®√°√™√† √Æ√°√≥√∑√•√≠√®√ø = " << totalError << "\n";
 
         if (totalError < targetError) {
-            std::cout << "÷ÂÎÂ‚‡ˇ Ó¯Ë·Í‡ ‰ÓÒÚË„ÌÛÚ‡. Œ·Û˜ÂÌËÂ ÓÒÚ‡ÌÓ‚ÎÂÌÓ.\n";
+            std::cout << "√ñ√•√´√•√¢√†√ø √Æ√∏√®√°√™√† √§√Æ√±√≤√®√£√≠√≥√≤√†. √é√°√≥√∑√•√≠√®√• √Æ√±√≤√†√≠√Æ√¢√´√•√≠√Æ.\n";
             break;
         }
     }
 
     auto endTime = std::chrono::high_resolution_clock::now();
     double trainingTimeSec = std::chrono::duration<double>(endTime - startTime).count();
-    std::cout << "¬ÂÏˇ Ó·Û˜ÂÌËˇ: " << trainingTimeSec << " ÒÂÍ\n";
+    std::cout << "√Ç√∞√•√¨√ø √Æ√°√≥√∑√•√≠√®√ø: " << trainingTimeSec << " √±√•√™\n";
 
     int correct = 0;
     for (auto& sample : testData) {
@@ -54,15 +54,15 @@ int main() {
         if (argMax(output) == argMax(sample.expectedOutputs)) correct++;
     }
     double accuracy = (double)correct / testData.size() * 100.0;
-    std::cout << "“Ó˜ÌÓÒÚ¸ Ì‡ ÚÂÒÚÂ: " << accuracy << "%\n";
+    std::cout << "√í√Æ√∑√≠√Æ√±√≤√º √≠√† √≤√•√±√≤√•: " << accuracy << "%\n";
 
-    std::cout << "\nœËÏÂ˚ ÍÎ‡ÒÒËÙËÍ‡ˆËË:\n";
+    std::cout << "\n√è√∞√®√¨√•√∞√ª √™√´√†√±√±√®√¥√®√™√†√∂√®√®:\n";
     for (int i = 0; i < 5; i++) {
         auto sample = testData[i];
         auto output = network.predict(sample.inputs);
-        std::cout << "œËÏÂ " << i
-            << ", ÓÊË‰‡ÂÏ˚È=" << argMax(sample.expectedOutputs)
-            << ", ÔÂ‰ÒÍ‡Á‡ÌÌ˚È=" << argMax(output) << "\n";
+        std::cout << "√è√∞√®√¨√•√∞ " << i
+            << ", √Æ√¶√®√§√†√•√¨√ª√©=" << argMax(sample.expectedOutputs)
+            << ", √Ø√∞√•√§√±√™√†√ß√†√≠√≠√ª√©=" << argMax(output) << "\n";
         DataGenerator::printGrid(sample.inputs);
         std::cout << "\n";
     }
